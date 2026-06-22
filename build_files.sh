@@ -2,8 +2,13 @@
 
 echo "Starting Django Vercel Build..."
 
-# Install python dependencies
-python3 -m pip install -r requirements.txt
+# Create a virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Upgrade pip and install dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
 
 # Collect static files
 python3 manage.py collectstatic --noinput --clear
